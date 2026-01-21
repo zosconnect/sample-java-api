@@ -1,0 +1,50 @@
+{
+  "$schema" : "http://json-schema.org/draft-04/schema#",
+  "type" : "object",
+  "properties" : {
+    "commarea" : {
+      "type" : "object",
+      "properties" : {
+        "UPDATE-BOOK-REQ" : {
+          "type" : "object",
+          "properties" : {
+            "XTITLE" : {
+              "maxLength" : 32,
+              "type" : "string",
+              "x-ibm-zcon-metadata" : {
+                "type" : "03 XTITLE PIC X(32) USAGE DISPLAY.",
+                "name" : "XTITLE"
+              }
+            },
+            "STORE" : {
+              "maxLength" : 32,
+              "type" : "string",
+              "x-ibm-zcon-metadata" : {
+                "type" : "03 STORE PIC X(32) USAGE DISPLAY.",
+                "name" : "STORE"
+              }
+            },
+            "PUBLISHER" : {
+              "maxLength" : 32,
+              "type" : "string",
+              "x-ibm-zcon-metadata" : {
+                "type" : "03 PUBLISHER PIC X(32) USAGE DISPLAY.",
+                "name" : "PUBLISHER"
+              }
+            },
+            "JSON-REQ" : {
+              "maxLength" : 3200,
+              "type" : "string",
+              "x-ibm-zcon-metadata" : {
+                "type" : "03 JSON-REQ PIC X(3200) USAGE DISPLAY.",
+                "name" : "JSON-REQ"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "required" : [ "commarea" ],
+  "description" : "General wrapper for CICS COMMAREA z/OS Asset requests"
+}

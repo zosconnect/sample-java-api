@@ -1,0 +1,98 @@
+openapi: 3.0.3
+info:
+  description: API for managing bookstore information.
+  title: Bookstore API
+  version: 1.0.0
+servers:
+- url: /
+paths:
+  /bookstore/{title}:
+    put:
+      parameters:
+      - description: The title of the book.
+        explode: false
+        in: path
+        name: title
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: The name of the store.
+        explode: true
+        in: query
+        name: store
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: The publisher of the book.
+        explode: false
+        in: header
+        name: publisher
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/_bookstore__title__put_request'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/_bookstore__title__put_200_response'
+          description: Successful update of bookstore details.
+          headers:
+            section:
+              description: The section of the bookstore where the book is located.
+              explode: false
+              schema:
+                type: string
+              style: simple
+      summary: Update bookstore details for a specific book title
+      x-content-type: application/json
+      x-accepts: application/json
+components:
+  schemas:
+    _bookstore__title__put_request:
+      properties:
+        title:
+          description: The title of the book.
+          type: string
+        suggestedPrice:
+          description: Suggested price for the book.
+          format: float
+          type: number
+        description:
+          description: Description of the book.
+          type: string
+      required:
+      - description
+      - suggestedPrice
+      - title
+      type: object
+    _bookstore__title__put_200_response:
+      example:
+        description: description
+        store: store
+        title: title
+      properties:
+        title:
+          description: The title of the book.
+          type: string
+        store:
+          description: The name of the store.
+          type: string
+        description:
+          description: Description of the book.
+          type: string
+      required:
+      - description
+      - store
+      - title
+      type: object
+

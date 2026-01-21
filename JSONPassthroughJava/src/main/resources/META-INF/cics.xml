@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<manifest xmlns="http://www.ibm.com/xmlns/prod/cics/bundle" bundleMajorVer="1" bundleMicroVer="0" bundleMinorVer="0" bundleRelease="0" bundleVersion="1" id="JSONPassthroughJava">
+  <meta_directives>
+    <timestamp>2025-12-03T16:14:10.341399Z</timestamp>
+  </meta_directives>
+  <define name="JSONPassthroughJava-1.0.0" path="JSONPassthroughJava-1.0.0.osgibundle" type="http://www.ibm.com/xmlns/prod/cics/bundle/OSGIBUNDLE"/>
+</manifest>

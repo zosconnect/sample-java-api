@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:message xmlns:ns2="http://www.ibm.com/ims/Transaction" direction="0">
+    <message id="1">
+        <segment id="1">
+            <field name="UPDATE-BOOK-RESP" originalName="UPDATE-BOOK-RESP" included="Y" path="UPDATE-BOOK-RESP" fileName="JavaCopyBook.cpy" structureIndex="0" structSrcFileName="UPDATE-BOOK-RESP.cpy" srcLine="01 UPDATE-BOOK-RESP.">
+                <startPos>1</startPos>
+                <bytes>3232</bytes>
+                <maxBytes>3232</maxBytes>
+                <applicationDatatype datatype="STRUCT"/>
+                <field name="XSECTION" originalName="XSECTION" included="Y" path="UPDATE-BOOK-RESP.XSECTION" srcLine="03 XSECTION PIC X(32) USAGE DISPLAY VALUE SPACES.">
+                    <startPos>1</startPos>
+                    <bytes>32</bytes>
+                    <maxBytes>32</maxBytes>
+                    <applicationDatatype datatype="CHAR"/>
+                </field>
+                <field name="JSON-RESP" originalName="JSON-RESP" included="Y" path="UPDATE-BOOK-RESP.JSON-RESP" srcLine="03 JSON-RESP PIC X(3200) USAGE DISPLAY VALUE SPACES.">
+                    <startPos>33</startPos>
+                    <bytes>3200</bytes>
+                    <maxBytes>3200</maxBytes>
+                    <applicationDatatype datatype="CHAR"/>
+                </field>
+            </field>
+        </segment>
+    </message>
+</ns2:message>

@@ -1,0 +1,59 @@
+plugins {
+    id 'java'
+    id("com.ibm.cics.bundle") version "1.0.7"
+    id 'biz.aQute.bnd.builder' version '7.1.0' // Bnd plugin for OSGi
+}
+
+
+group = 'com.ibm.zosconnect.cics'
+version = '1.0.0'
+description = 'JCICS COMMAREA JSON Parser'
+
+repositories {
+    mavenCentral()
+}
+
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 11
+}
+
+dependencies {
+    // https://mvnrepository.com/artifact/com.ibm.cics/com.ibm.cics.ts.bom
+    compileOnly 'com.ibm.cics:com.ibm.cics.ts.bom:6.1-20220617120000'
+
+    // https://mvnrepository.com/artifact/com.ibm.cics/com.ibm.cics.server
+    compileOnly 'com.ibm.cics:com.ibm.cics.server:2.000.0-6.1'
+
+    // JSON library (Jackson or JSON-P)
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.18.3'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.18.3'
+
+    cicsBundlePart files(jar)
+}
+
+cicsBundle {
+    build {
+        defaultJVMServer = 'PTJVMSVR'
+    }
+    deploy {
+        bunddef  = 'BAQBUNDL'
+        csdgroup = 'BAQJ'
+        url      = 'http://test.ibm.com:22502'
+    }
+}
+
+// Helper to select which deps you want embedded (here: runtime)
+def embedded = configurations.runtimeClasspath
+
+tasks.jar {
+    // copy deps into lib/ inside the bundle
+    from(embedded) {
+        into('lib')
+    }
+
+    // Build the Bundle-ClassPath header dynamically:
+    // start with "." (the bundle's root), then each lib/*.jar we embedded
+    def classpathEntries = ['.'] +
+        embedded.files.collect { "lib/${it.name}" }
+}

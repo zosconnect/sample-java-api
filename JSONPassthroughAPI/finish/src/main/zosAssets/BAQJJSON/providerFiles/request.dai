@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:message xmlns:ns2="http://www.ibm.com/ims/Transaction" direction="0">
+    <message id="1">
+        <segment id="1">
+            <field name="UPDATE-BOOK-REQ" originalName="UPDATE-BOOK-REQ" included="Y" path="UPDATE-BOOK-REQ" fileName="JavaCopyBook.cpy" structureIndex="0" structSrcFileName="UPDATE-BOOK-REQ.cpy" srcLine="01 UPDATE-BOOK-REQ.">
+                <startPos>1</startPos>
+                <bytes>3296</bytes>
+                <maxBytes>3296</maxBytes>
+                <applicationDatatype datatype="STRUCT"/>
+                <field name="XTITLE" originalName="XTITLE" included="Y" path="UPDATE-BOOK-REQ.XTITLE" srcLine="03 XTITLE PIC X(32) USAGE DISPLAY.">
+                    <startPos>1</startPos>
+                    <bytes>32</bytes>
+                    <maxBytes>32</maxBytes>
+                    <applicationDatatype datatype="CHAR"/>
+                </field>
+                <field name="STORE" originalName="STORE" included="Y" path="UPDATE-BOOK-REQ.STORE" srcLine="03 STORE PIC X(32) USAGE DISPLAY.">
+                    <startPos>33</startPos>
+                    <bytes>32</bytes>
+                    <maxBytes>32</maxBytes>
+                    <applicationDatatype datatype="CHAR"/>
+                </field>
+                <field name="PUBLISHER" originalName="PUBLISHER" included="Y" path="UPDATE-BOOK-REQ.PUBLISHER" srcLine="03 PUBLISHER PIC X(32) USAGE DISPLAY.">
+                    <startPos>65</startPos>
+                    <bytes>32</bytes>
+                    <maxBytes>32</maxBytes>
+                    <applicationDatatype datatype="CHAR"/>
+                </field>
+                <field name="JSON-REQ" originalName="JSON-REQ" included="Y" path="UPDATE-BOOK-REQ.JSON-REQ" srcLine="03 JSON-REQ PIC X(3200) USAGE DISPLAY.">
+                    <startPos>97</startPos>
+                    <bytes>3200</bytes>
+                    <maxBytes>3200</maxBytes>
+                    <applicationDatatype datatype="CHAR"/>
+                </field>
+            </field>
+        </segment>
+    </message>
+</ns2:message>

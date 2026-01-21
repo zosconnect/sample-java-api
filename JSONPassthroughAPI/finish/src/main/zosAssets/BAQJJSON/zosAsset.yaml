@@ -1,0 +1,11 @@
+---
+version: 1.0
+type: "cicsCommarea-1.0"
+description: "A zosAsset that calls a Java JCICS program BAQJJSON passing a COMMAREA."
+providerProperties:
+  transidUsage: ""
+  transid: ""
+  language: "COBOL"
+  program: "BAQBSUP"
+  connectionRef: "cicsJava"
+  ccsid: "1047"

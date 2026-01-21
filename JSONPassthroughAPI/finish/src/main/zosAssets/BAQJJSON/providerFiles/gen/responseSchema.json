@@ -1,0 +1,36 @@
+{
+  "$schema" : "http://json-schema.org/draft-04/schema#",
+  "type" : "object",
+  "properties" : {
+    "abendCode" : {
+      "type" : "string"
+    },
+    "commarea" : {
+      "type" : "object",
+      "properties" : {
+        "UPDATE-BOOK-RESP" : {
+          "type" : "object",
+          "properties" : {
+            "XSECTION" : {
+              "maxLength" : 32,
+              "type" : "string",
+              "x-ibm-zcon-metadata" : {
+                "type" : "03 XSECTION PIC X(32) USAGE DISPLAY VALUE SPACES.",
+                "name" : "XSECTION"
+              }
+            },
+            "JSON-RESP" : {
+              "maxLength" : 3200,
+              "type" : "string",
+              "x-ibm-zcon-metadata" : {
+                "type" : "03 JSON-RESP PIC X(3200) USAGE DISPLAY VALUE SPACES.",
+                "name" : "JSON-RESP"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "description" : "General wrapper for CICS COMMAREA z/OS Asset responses"
+}

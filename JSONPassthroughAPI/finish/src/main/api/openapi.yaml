@@ -1,0 +1,76 @@
+openapi: 3.0.3
+info:
+    title: Bookstore API
+    version: 1.0.0
+    description: API for managing bookstore information.
+
+paths:
+    /bookstore/{title}:
+        put:
+            summary: Update bookstore details for a specific book title
+            parameters:
+                - name: title
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+                  description: The title of the book.
+                - name: store
+                  in: query
+                  required: true
+                  schema:
+                      type: string
+                  description: The name of the store.
+                - name: publisher
+                  in: header
+                  required: true
+                  schema:
+                      type: string
+                  description: The publisher of the book.
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            properties:
+                                title:
+                                    type: string
+                                    description: The title of the book.
+                                suggestedPrice:
+                                    type: number
+                                    format: float
+                                    description: Suggested price for the book.
+                                description:
+                                    type: string
+                                    description: Description of the book.
+                            required:
+                                - title
+                                - suggestedPrice
+                                - description
+            responses:
+                '200':
+                    description: Successful update of bookstore details.
+                    headers:
+                        section:
+                            description: The section of the bookstore where the book is located.
+                            schema:
+                                type: string
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                properties:
+                                    title:
+                                        type: string
+                                        description: The title of the book.
+                                    store:
+                                        type: string
+                                        description: The name of the store.
+                                    description:
+                                        type: string
+                                        description: Description of the book.
+                                required:
+                                    - title
+                                    - store
+                                    - description

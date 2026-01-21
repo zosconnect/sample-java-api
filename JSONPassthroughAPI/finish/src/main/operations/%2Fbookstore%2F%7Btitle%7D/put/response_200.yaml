@@ -1,0 +1,26 @@
+---
+version: "1.2"
+mappings:
+- header:
+    mappings:
+    - section:
+        required: false
+        nullable: false
+        template: "{{$zosAssetResponse.commarea.\"UPDATE-BOOK-RESP\".XSECTION}}"
+- body:
+    mappings:
+    - title:
+        required: true
+        nullable: false
+        template: "{{$eval($zosAssetResponse.commarea.\"UPDATE-BOOK-RESP\".\"JSON-RESP\"\
+          \ ).title}}"
+    - store:
+        required: true
+        nullable: false
+        template: "{{$eval($zosAssetResponse.commarea.\"UPDATE-BOOK-RESP\".\"JSON-RESP\"\
+          \ ).store}}"
+    - description:
+        required: true
+        nullable: false
+        template: "{{$eval($zosAssetResponse.commarea.\"UPDATE-BOOK-RESP\".\"JSON-RESP\"\
+          \ ).description}}"

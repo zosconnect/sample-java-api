@@ -1,0 +1,25 @@
+---
+version: "1.2"
+mappings:
+- commarea:
+    mappings:
+    - UPDATE-BOOK-REQ:
+        required: false
+        nullable: false
+        mappings:
+        - XTITLE:
+            required: false
+            nullable: false
+            template: "{{$pathParameters.title}}"
+        - STORE:
+            required: false
+            nullable: false
+            template: "{{$queryParameters.store}}"
+        - PUBLISHER:
+            required: false
+            nullable: false
+            template: "{{$headers.publisher}}"
+        - JSON-REQ:
+            required: false
+            nullable: false
+            template: "{{$string($body )}}"

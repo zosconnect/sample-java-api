@@ -1,0 +1,17 @@
+Bundle-Name: BookstoreUpdate
+Bundle-SymbolicName: com.ibm.zosconnect.cics.BookstoreUpdateProgram
+Bundle-Description: Parse JSON from COMMAREA
+
+Bundle-Version: 1.0.0
+Export-Package: com.ibm.zosconnect.cics.*;version=1.0.0
+Import-Package: *;resolution:=optional
+CICS-MainClass: com.ibm.zosconnect.cics.BookstoreUpdateProgram
+
+Bundle-ClassPath: ., \
+ lib/jackson-annotations-2.18.3.jar, \
+ lib/jackson-core-2.18.3.jar, \
+ lib/jackson-databind-2.18.3.jar
+
+# Don't create osgi.extender requirements for osgi.cdi capabilities
+-cdiannotations: \
+    !*
